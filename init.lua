@@ -13,6 +13,13 @@ vim.opt.rtp:prepend(lazypath)
 
 local lazy_config = require "configs.lazy"
 
+if vim.loop.os_uname().sysname == "Windows_NT" then
+	vim.o.shell = "pwsh"
+	vim.o.shellcmdflag = "-command"
+	vim.o.shellquote = "\""
+	vim.o.shellxquote = ""
+end
+
 -- load plugins
 require("lazy").setup({
   {
